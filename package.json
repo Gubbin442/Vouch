@@ -1,0 +1,9 @@
+{
+  "name": "vouch",
+  "version": "0.1.0",
+  "description": "A connector for Claude and other AI agents that only uses the sources you call credible.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "scripts": { "start": "node server.js", "test": "node --test" }
+}

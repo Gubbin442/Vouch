@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Vouch works</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">Vouch</a>
+    <nav aria-label="Main">
+      <a href="/#build">Build your list</a>
+      <a href="/how" aria-current="page">How it works</a>
+      <a href="https://github.com/Gubbin442/vouch">GitHub</a>
+    </nav>
+  </header>
+
+  <main class="doc">
+    <h1>How Vouch works</h1>
+    <p class="lede">Vouch sits between your AI and the web. Your AI asks Vouch before it uses a source, and Vouch only says yes to what's on your list.</p>
+
+    <h2>What your AI can do through Vouch</h2>
+    <dl class="tools">
+      <div><dt>See your list</dt><dd>It learns which sources you trust before it starts looking.</dd></div>
+      <div><dt>Check a link</dt><dd>It asks whether a link is on your list. Blocked links come back with an instruction not to cite them.</dd></div>
+      <div><dt>Read a trusted page</dt><dd>It can read the text of a page, but only on a site you listed. If a trusted link forwards to a site you didn't list, the read stops.</dd></div>
+      <div><dt>Search research papers</dt><dd>With the research group on, it searches over 250 million published papers and gets each one's authors, journal, year, times cited and a credibility rating.</dd></div>
+      <div><dt>Look up official statistics</dt><dd>With the statistics group on, it gets World Bank figures by country, with the year.</dd></div>
+    </dl>
+
+    <h2>What it can't do</h2>
+    <ul class="plain">
+      <li><strong>It can't force an AI to obey.</strong> Vouch tells the AI the rules and refuses blocked sources, and good agents follow that. If you want to be sure, ask your AI to "use only Vouch" and look at the links it cites.</li>
+      <li><strong>It can't check that the AI understood a source.</strong> It controls where information comes from, not how well it is summarized.</li>
+      <li><strong>It searches only research papers and statistics.</strong> For other sites on your list, the AI finds pages with its own search, then has to get them past Vouch.</li>
+      <li><strong>Some sites block automated readers</strong> or need a login. Those pages can be checked and cited, but not read.</li>
+    </ul>
+
+    <h2>Your list and your privacy</h2>
+    <p>Your list lives inside your connector link. Vouch has no accounts and no database, so there is nothing to sign up for and nothing to leak. Anyone you share the link with can see and use the same list, which makes it easy to give a class or a team one shared set of trusted sources.</p>
+
+    <h2>How a paper gets its rating</h2>
+    <p>Every point comes from a fact about the paper: whether it appeared in a peer-reviewed journal, whether it is a review of many studies, how many other papers cite it, and how recent it is. Retracted papers are never shown. The rating is a starting point, not a verdict.</p>
+
+    <p><a class="button" href="/#build">Build your list</a></p>
+  </main>
+
+  <footer>
+    <p>Vouch is free and open source.</p>
+    <p><a href="/">Home</a> <a href="https://github.com/Gubbin442/vouch">Source code on GitHub</a></p>
+  </footer>
+</body>
+</html>

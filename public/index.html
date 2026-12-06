@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vouch: your AI only cites sources you trust</title>
+  <meta name="description" content="Choose the sites and databases you trust. Vouch turns your list into one link you add to Claude or any AI agent.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip" href="#build">Skip to the list builder</a>
+  <header class="top">
+    <a class="brand" href="/">Vouch</a>
+    <nav aria-label="Main">
+      <a href="#build">Build your list</a>
+      <a href="/how">How it works</a>
+      <a href="https://github.com/Gubbin442/vouch">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-words">
+        <h1>Your AI only cites sources you vouch for.</h1>
+        <p class="lede">Choose the sites and databases you trust. Vouch turns your list into one link you add to Claude or any AI agent. Sources that aren't on it get turned away.</p>
+        <p class="hero-actions">
+          <a class="button" href="#build">Build your list</a>
+          <a class="plain-link" href="/how">See how it works</a>
+        </p>
+      </div>
+
+      <form class="gate" id="gate" autocomplete="off">
+        <label for="gate-url">Try a link against your list</label>
+        <div class="gate-row">
+          <input id="gate-url" type="text" inputmode="url" spellcheck="false" value="https://www.cdc.gov/flu">
+        </div>
+        <div class="verdict" id="verdict" role="status" aria-live="polite">
+          <span class="stamp" id="stamp">Allowed</span>
+          <span class="verdict-why" id="verdict-why"></span>
+        </div>
+        <p class="gate-tries">
+          Try
+          <button type="button" data-url="https://www.nature.com/articles/d41586">a science journal</button>,
+          <button type="button" data-url="https://someones-blog.example/5-shocking-facts">a random blog</button> or
+          <button type="button" data-url="https://data.worldbank.org/indicator/SP.POP.TOTL">World Bank data</button>
+        </p>
+      </form>
+    </section>
+
+    <div class="steps" id="build">
+      <section class="step" aria-labelledby="s1">
+        <p class="step-num" aria-hidden="true">1</p>
+        <div class="step-body">
+          <h2 id="s1">Choose what counts as credible</h2>
+          <p class="step-help">Tick a group to trust everything in it, then add any site of your own. You decide; these groups are only starting points.</p>
+
+          <ul class="packs" id="packs"></ul>
+
+          <form class="add" id="add-form" autocomplete="off">
+            <label for="add-input">Add a site you trust</label>
+            <div class="add-row">
+              <input id="add-input" type="text" inputmode="url" spellcheck="false" placeholder="nytimes.com or .edu">
+              <button type="submit" class="button quiet">Add site</button>
+            </div>
+            <p class="field-note" id="add-note">A news site, a school database, anything. Start with a dot (.edu) to trust every site with that ending.</p>
+          </form>
+          <ul class="chips" id="chips" aria-label="Sites you added"></ul>
+        </div>
+      </section>
+
+      <section class="step" aria-labelledby="s2">
+        <p class="step-num" aria-hidden="true">2</p>
+        <div class="step-body">
+          <h2 id="s2">Copy your link</h2>
+          <p class="step-help" id="summary"></p>
+          <label for="list-name">Name this list <span class="optional">(optional)</span></label>
+          <input id="list-name" type="text" maxlength="40" placeholder="School research">
+          <label for="link">Your connector link</label>
+          <div class="link-row">
+            <input id="link" type="text" readonly spellcheck="false">
+            <button type="button" class="button" id="copy">Copy link</button>
+          </div>
+          <p class="field-note">Your list is stored inside the link itself. There is no account and nothing is saved on a server. Change the list and the link changes with it.</p>
+          <p class="warn" id="local-warn" hidden>This link points at your own computer, which Claude can't reach. It will work once the site is online. The README in the project explains how.</p>
+        </div>
+      </section>
+
+      <section class="step" aria-labelledby="s3">
+        <p class="step-num" aria-hidden="true">3</p>
+        <div class="step-body">
+          <h2 id="s3">Add it to your AI</h2>
+          <div class="tabs" role="tablist" aria-label="Which AI">
+            <button role="tab" id="tab-claude" aria-controls="panel-claude" aria-selected="true">Claude</button>
+            <button role="tab" id="tab-other" aria-controls="panel-other" aria-selected="false" tabindex="-1">Other AI agents</button>
+          </div>
+          <div role="tabpanel" id="panel-claude" aria-labelledby="tab-claude">
+            <ol class="howto">
+              <li>In Claude, open <strong>Customize</strong>, then <strong>Connectors</strong>.</li>
+              <li>Choose <strong>Add custom connector</strong>.</li>
+              <li>Paste your link, then choose <strong>Add</strong>.</li>
+              <li>Ask Claude a question and tell it to use Vouch.</li>
+            </ol>
+            <p class="field-note">Menus can differ by plan. <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">Claude's own guide to custom connectors</a> has the current steps.</p>
+          </div>
+          <div role="tabpanel" id="panel-other" aria-labelledby="tab-other" hidden>
+            <p>Vouch speaks the Model Context Protocol (MCP), the common way AI agents plug in tools. Any agent that accepts a remote MCP server address can use the same link.</p>
+            <p>Many agents take a settings entry shaped like this:</p>
+            <pre><code id="config"></code></pre>
+            <p class="field-note">Where that goes depends on the agent, so check its help pages for "MCP server".</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>Vouch is free and open source. It limits where an AI looks; it can't make the AI read a source correctly, so open the links it cites.</p>
+    <p><a href="/how">How it works</a> <a href="https://github.com/Gubbin442/vouch">Source code on GitHub</a></p>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
