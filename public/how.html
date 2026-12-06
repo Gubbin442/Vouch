@@ -4,9 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How Vouch works</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -20,8 +17,12 @@
   </header>
 
   <main class="doc">
-    <h1>How Vouch works</h1>
+    <div class="doc-head">
+    <p class="kicker">How it works</p>
+    <h1>A doorman between your AI and the web.</h1>
     <p class="lede">Vouch sits between your AI and the web. Your AI asks Vouch before it uses a source, and Vouch only says yes to what's on your list.</p>
+    </div>
+    <div class="doc-body">
 
     <h2>What your AI can do through Vouch</h2>
     <dl class="tools">
@@ -47,9 +48,11 @@
     <p>Every point comes from a fact about the paper: whether it appeared in a peer-reviewed journal, whether it is a review of many studies, how many other papers cite it, and how recent it is. Retracted papers are never shown. The rating is a starting point, not a verdict.</p>
 
     <p><a class="button" href="/#build">Build your list</a></p>
+    </div>
   </main>
 
   <footer>
+    <p class="big-mark" aria-hidden="true">Vouch</p>
     <p>Vouch is free and open source.</p>
     <p><a href="/">Home</a> <a href="https://github.com/Gubbin442/vouch">Source code on GitHub</a></p>
   </footer>

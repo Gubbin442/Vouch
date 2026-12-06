@@ -34,7 +34,7 @@ Optional: add `OPENALEX_API_KEY` (free at openalex.org, never add a card) under 
 
 ## How it works
 
-- `public/` is the website. `public/shared/list.js` holds the rules for what a list is and whether a link is on it. The browser and the server both use that one file, so they can't disagree.
+- `public/` is the website. Fonts (Archivo, JetBrains Mono) are bundled in `public/fonts` under the SIL Open Font License. `public/shared/list.js` holds the rules for what a list is and whether a link is on it. The browser and the server both use that one file, so they can't disagree.
 - `lib/mcp.js` is a small Model Context Protocol server (the standard AI agents use for tools). `lib/tools.js` defines the tools.
 - Your list is stored inside the connector link (`/mcp?list=...`). There are no accounts and no database.
 

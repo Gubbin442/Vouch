@@ -81,6 +81,7 @@ function renderVerdict() {
 function update() {
   renderChips();
   renderVerdict();
+  renderTicker();
   const rules = allDomains(list).length;
   $('summary').textContent = rules
     ? `Your list has ${rules} trusted ${rules === 1 ? 'site' : 'sites'} and site groups. Everything else is blocked.`
@@ -145,5 +146,22 @@ tabs.forEach((t, i) => {
 });
 
 $('local-warn').hidden = !/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+// The strip under the hero: your trusted sites get waved in, a few strangers get turned away.
+function renderTicker() {
+  const yes = allDomains(list).slice(0, 10);
+  const no = ['random-blog.net', 'totally-real-facts.biz', 'ai-content-farm.io', 'my-cousin-said.com', 'clickbait.news'];
+  const items = [];
+  for (let i = 0; i < Math.max(yes.length, no.length); i++) {
+    if (yes[i]) items.push([yes[i], true]);
+    if (no[i]) items.push([no[i], false]);
+  }
+  const build = () => items.map(([d, ok]) => {
+    const s = el('span', `tick ${ok ? 'in' : 'out'}`);
+    s.append(el('b', '', ok ? 'In' : 'Out'), d);
+    return s;
+  });
+  $('ticker').replaceChildren(...build(), ...build());
+}
+
 renderPacks();
 update();

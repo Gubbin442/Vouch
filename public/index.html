@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vouch: your AI only cites sources you trust</title>
   <meta name="description" content="Choose the sites and databases you trust. Vouch turns your list into one link you add to Claude or any AI agent.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -23,31 +20,42 @@
 
   <main>
     <section class="hero">
-      <div class="hero-words">
-        <h1>Your AI only cites sources you vouch for.</h1>
-        <p class="lede">Choose the sites and databases you trust. Vouch turns your list into one link you add to Claude or any AI agent. Sources that aren't on it get turned away.</p>
-        <p class="hero-actions">
-          <a class="button" href="#build">Build your list</a>
-          <a class="plain-link" href="/how">See how it works</a>
-        </p>
-      </div>
+      <div class="hero-inner">
+        <div class="hero-words">
+          <p class="kicker">A guest list for your AI</p>
+          <h1>Not on the list?<br>Not in the answer.</h1>
+          <p class="lede">Pick the sites and databases you trust. Vouch turns your list into one link for Claude or any AI agent, and anything you didn't let in gets turned away at the door.</p>
+          <p class="hero-actions">
+            <a class="button" href="#build">Build your list</a>
+            <a class="plain-link" href="/how">See how it works</a>
+          </p>
+        </div>
 
-      <form class="gate" id="gate" autocomplete="off">
-        <label for="gate-url">Try a link against your list</label>
-        <div class="gate-row">
-          <input id="gate-url" type="text" inputmode="url" spellcheck="false" value="https://www.cdc.gov/flu">
+        <div class="door">
+          <svg class="seal" viewBox="0 0 200 200" aria-hidden="true">
+            <defs><path id="ring" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+            <circle cx="100" cy="100" r="96" class="seal-edge"/>
+            <circle cx="100" cy="100" r="56" class="seal-edge thin"/>
+            <text class="seal-text"><textPath href="#ring" startOffset="0" textLength="452" lengthAdjust="spacingAndGlyphs">VOUCHED FOR ★ SOURCE CHECKED ★ VOUCHED FOR ★ SOURCE CHECKED ★</textPath></text>
+            <path class="seal-tick" d="M72 102 l19 19 l38 -42"/>
+          </svg>
+          <form class="gate" id="gate" autocomplete="off">
+            <label for="gate-url">Who's at the door? Paste any link.</label>
+            <input id="gate-url" type="text" inputmode="url" spellcheck="false" value="https://www.cdc.gov/flu">
+            <div class="verdict" id="verdict" role="status" aria-live="polite">
+              <span class="stamp" id="stamp">Allowed</span>
+              <span class="verdict-why" id="verdict-why"></span>
+            </div>
+            <p class="gate-tries">
+              Try
+              <button type="button" data-url="https://www.nature.com/articles/d41586">a science journal</button>
+              <button type="button" data-url="https://someones-blog.example/5-shocking-facts">a random blog</button>
+              <button type="button" data-url="https://data.worldbank.org/indicator/SP.POP.TOTL">World Bank data</button>
+            </p>
+          </form>
         </div>
-        <div class="verdict" id="verdict" role="status" aria-live="polite">
-          <span class="stamp" id="stamp">Allowed</span>
-          <span class="verdict-why" id="verdict-why"></span>
-        </div>
-        <p class="gate-tries">
-          Try
-          <button type="button" data-url="https://www.nature.com/articles/d41586">a science journal</button>,
-          <button type="button" data-url="https://someones-blog.example/5-shocking-facts">a random blog</button> or
-          <button type="button" data-url="https://data.worldbank.org/indicator/SP.POP.TOTL">World Bank data</button>
-        </p>
-      </form>
+      </div>
+      <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
     </section>
 
     <div class="steps" id="build">
@@ -117,6 +125,7 @@
   </main>
 
   <footer>
+    <p class="big-mark" aria-hidden="true">Vouch</p>
     <p>Vouch is free and open source. It limits where an AI looks; it can't make the AI read a source correctly, so open the links it cites.</p>
     <p><a href="/how">How it works</a> <a href="https://github.com/Gubbin442/vouch">Source code on GitHub</a></p>
   </footer>
