@@ -3,12 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
   <title>How Vouch works</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+  <canvas id="field" aria-hidden="true"></canvas>
   <header class="top">
-    <a class="brand" href="/">Vouch</a>
+    <a class="brand" href="/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.25"/><path d="M7.5 12.4l3 3 6-6.6"/></svg>
+      Vouch
+    </a>
     <nav aria-label="Main">
       <a href="/#build">Build your list</a>
       <a href="/how" aria-current="page">How it works</a>
@@ -17,44 +23,44 @@
   </header>
 
   <main class="doc">
-    <div class="doc-head">
-    <p class="kicker">How it works</p>
     <h1>A doorman between your AI and the web.</h1>
-    <p class="lede">Vouch sits between your AI and the web. Your AI asks Vouch before it uses a source, and Vouch only says yes to what's on your list.</p>
-    </div>
-    <div class="doc-body">
+    <p class="lede">Your AI asks Vouch before it uses a source, and Vouch only says yes to what's on your list.</p>
 
     <h2>What your AI can do through Vouch</h2>
-    <dl class="tools">
-      <div><dt>See your list</dt><dd>It learns which sources you trust before it starts looking.</dd></div>
-      <div><dt>Check a link</dt><dd>It asks whether a link is on your list. Blocked links come back with an instruction not to cite them.</dd></div>
-      <div><dt>Read a trusted page</dt><dd>It can read the text of a page, but only on a site you listed. If a trusted link forwards to a site you didn't list, the read stops.</dd></div>
-      <div><dt>Search research papers</dt><dd>With the research group on, it searches over 250 million published papers and gets each one's authors, journal, year, times cited and a credibility rating.</dd></div>
-      <div><dt>Look up official statistics</dt><dd>With the statistics group on, it gets World Bank figures by country, with the year.</dd></div>
-    </dl>
+    <ul class="features">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
+        <div><h3>See your list</h3><p>It learns which sources you trust before it starts looking.</p></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7L16 9.3"/></svg>
+        <div><h3>Check a link</h3><p>It asks whether a link is on your list. Blocked links come back with an instruction not to cite them.</p></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>
+        <div><h3>Read a trusted page</h3><p>It can read a page only on a site you listed. If a trusted link forwards to a site you didn't list, the read stops.</p></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <div><h3>Search research papers</h3><p>With the research group on, it searches over 250 million published papers and gets each one's authors, journal, year, times cited and a credibility rating.</p></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        <div><h3>Look up official statistics</h3><p>With the statistics group on, it gets World Bank figures by country, with the year.</p></div></li>
+    </ul>
 
     <h2>What it can't do</h2>
-    <ul class="plain">
-      <li><strong>It can't force an AI to obey.</strong> Vouch tells the AI the rules and refuses blocked sources, and good agents follow that. If you want to be sure, ask your AI to "use only Vouch" and look at the links it cites.</li>
+    <ul class="limits">
+      <li><strong>It can't force an AI to obey.</strong> Vouch tells the AI the rules and refuses blocked sources, and good agents follow that. To be sure, ask your AI to "use only Vouch" and look at the links it cites.</li>
       <li><strong>It can't check that the AI understood a source.</strong> It controls where information comes from, not how well it is summarized.</li>
       <li><strong>It searches only research papers and statistics.</strong> For other sites on your list, the AI finds pages with its own search, then has to get them past Vouch.</li>
       <li><strong>Some sites block automated readers</strong> or need a login. Those pages can be checked and cited, but not read.</li>
     </ul>
 
     <h2>Your list and your privacy</h2>
-    <p>Your list lives inside your connector link. Vouch has no accounts and no database, so there is nothing to sign up for and nothing to leak. Anyone you share the link with can see and use the same list, which makes it easy to give a class or a team one shared set of trusted sources.</p>
+    <p>Your list lives inside your Vouch link. There are no accounts and no database, so there is nothing to sign up for and nothing to leak. Anyone you share the link with can use the same list, which makes it easy to give a class or a team one shared set of trusted sources.</p>
 
     <h2>How a paper gets its rating</h2>
-    <p>Every point comes from a fact about the paper: whether it appeared in a peer-reviewed journal, whether it is a review of many studies, how many other papers cite it, and how recent it is. Retracted papers are never shown. The rating is a starting point, not a verdict.</p>
+    <p>Every point comes from a fact about the paper: whether it appeared in a peer-reviewed journal, whether it reviews many studies, how many other papers cite it, and how recent it is. Retracted papers are never shown. The rating is a starting point, not a verdict.</p>
 
-    <p><a class="button" href="/#build">Build your list</a></p>
-    </div>
+    <p class="doc-cta"><a class="button" href="/#build">Build your list</a></p>
   </main>
 
   <footer>
-    <p class="big-mark" aria-hidden="true">Vouch</p>
     <p>Vouch is free and open source.</p>
-    <p><a href="/">Home</a> <a href="https://github.com/Gubbin442/vouch">Source code on GitHub</a></p>
+    <p><a href="/">Home</a><a href="https://github.com/Gubbin442/vouch">Source code</a></p>
   </footer>
+  <script type="module" src="/bg.js"></script>
 </body>
 </html>
